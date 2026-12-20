@@ -2,7 +2,7 @@
 
 **Aplikacja:** Domowa Spiżarnia (pantry-manager)
 **Środowisko:** backend `npm start` (port 3001), frontend `npm run dev` (Vite), przeglądarka Chrome/Firefox.
-**Konwencja:** każdy przypadek opisany w formacie **Given-When-Then** (Warunki wstępne → Kroki → Oczekiwany rezultat).
+**Konwencja:** każdy przypadek ma tabelę z wierszami: ID, Tytuł, Priorytet, Warunki początkowe, Kroki testowe, Oczekiwany rezultat.
 
 **Warunek wstępny wspólny dla wszystkich TC:** backend i frontend są uruchomione, a aplikacja jest otwarta w przeglądarce. Dane są przechowywane w pamięci, więc restart backendu czyści spiżarnię.
 
@@ -11,148 +11,162 @@ Statusy w tabeli: **Świeży** (> 3 dni do terminu), **Kończy się termin** (0�
 
 ---
 
-## TC-01: Dodanie nowego produktu z poprawnymi danymi
+## TC001: Dodanie nowego produktu z poprawnymi danymi
 
-| Pole | Wartość |
+| **ID** | TC001 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Lista produktów jest pusta. |
-| When | 1. W formularzu „Dodaj nowy produkt” wpisz nazwę `Mleko`. 2. Wybierz kategorię `🥛 Nabiał`. 3. Ustaw ilość `2`, jednostkę `l`. 4. Ustaw datę ważności D + 10 dni. 5. Kliknij **+ Dodaj**. |
-| Then | Produkt `Mleko` pojawia się w tabeli z ilością `2 l`, kategorią „🥛 Nabiał”, statusem **Świeży** i podpowiedzią „za 10 dni”. Karta „Wszystkie produkty” pokazuje 1, karta „Świeże” pokazuje 1. Formularz zostaje wyczyszczony. |
+| **Tytuł** | Dodanie nowego produktu z poprawnymi danymi |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Lista produktów jest pusta. |
+| **Kroki testowe** | 1. W formularzu „Dodaj nowy produkt” wpisz nazwę `Mleko`.<br>2. Wybierz kategorię `🥛 Nabiał`.<br>3. Ustaw ilość `2`, jednostkę `l`.<br>4. Ustaw datę ważności D + 10 dni.<br>5. Kliknij **+ Dodaj**. |
+| **Oczekiwany rezultat** | Produkt `Mleko` pojawia się w tabeli z ilością `2 l`, kategorią „🥛 Nabiał”, statusem **Świeży** i podpowiedzią „za 10 dni”. Karta „Wszystkie produkty” pokazuje 1, karta „Świeże” pokazuje 1. Formularz zostaje wyczyszczony. |
 
-## TC-02: Status „Kończy się termin” dla produktu z terminem dzisiaj
+## TC002: Status „Kończy się termin” dla produktu z terminem dzisiaj
 
-| Pole | Wartość |
+| **ID** | TC002 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Aplikacja jest otwarta. |
-| When | Dodaj produkt `Jogurt` (Nabiał, 1 szt.) z datą ważności równą D. |
-| Then | Wiersz ma status **Kończy się termin**, a pod datą widnieje „upływa dzisiaj”. Licznik „Kończy się termin” zwiększa się o 1. |
+| **Tytuł** | Status „Kończy się termin” dla produktu z terminem dzisiaj |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Aplikacja jest otwarta. |
+| **Kroki testowe** | 1. Dodaj produkt `Jogurt` (Nabiał, 1 szt.) z datą ważności równą D. |
+| **Oczekiwany rezultat** | Wiersz ma status **Kończy się termin**, a pod datą widnieje „upływa dzisiaj”. Licznik „Kończy się termin” zwiększa się o 1. |
 
-## TC-03: Status „Przeterminowany” dla produktu po terminie
+## TC003: Status „Przeterminowany” dla produktu po terminie
 
-| Pole | Wartość |
+| **ID** | TC003 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Aplikacja jest otwarta. |
-| When | Dodaj produkt `Szynka` (Mięso, 1 szt.) z datą ważności D − 2 dni. |
-| Then | Wiersz ma status **Przeterminowany** i podpowiedź „2 dni po terminie”. Licznik „Przeterminowane” zwiększa się o 1. |
+| **Tytuł** | Status „Przeterminowany” dla produktu po terminie |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Aplikacja jest otwarta. |
+| **Kroki testowe** | 1. Dodaj produkt `Szynka` (Mięso, 1 szt.) z datą ważności D − 2 dni. |
+| **Oczekiwany rezultat** | Wiersz ma status **Przeterminowany** i podpowiedź „2 dni po terminie”. Licznik „Przeterminowane” zwiększa się o 1. |
 
-## TC-04: Granica progu: 3 dni i 4 dni do terminu
+## TC004: Granica progu: 3 dni i 4 dni do terminu
 
-| Pole | Wartość |
+| **ID** | TC004 |
 |---|---|
-| Priorytet | Średni |
-| Given | Aplikacja jest otwarta. |
-| When | 1. Dodaj produkt `Ser A` z datą D + 3. 2. Dodaj produkt `Ser B` z datą D + 4. |
-| Then | `Ser A` ma status **Kończy się termin** („za 3 dni”), a `Ser B` ma status **Świeży** („za 4 dni”). |
+| **Tytuł** | Granica progu: 3 dni i 4 dni do terminu |
+| **Priorytet** | Średni |
+| **Warunki początkowe** | Aplikacja jest otwarta. |
+| **Kroki testowe** | 1. Dodaj produkt `Ser A` z datą D + 3.<br>2. Dodaj produkt `Ser B` z datą D + 4. |
+| **Oczekiwany rezultat** | `Ser A` ma status **Kończy się termin** („za 3 dni”), a `Ser B` ma status **Świeży** („za 4 dni”). |
 
-## TC-05: Walidacja: brak wymaganych pól
+## TC005: Walidacja: brak wymaganych pól
 
-| Pole | Wartość |
+| **ID** | TC005 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Formularz dodawania jest pusty. |
-| When | 1. Zostaw puste pole nazwy i datę ważności. 2. Kliknij **+ Dodaj**. |
-| Then | Przeglądarka blokuje wysłanie formularza i podświetla pierwsze puste wymagane pole. Do tabeli nie zostaje dodany żaden produkt. |
+| **Tytuł** | Walidacja: brak wymaganych pól |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Formularz dodawania jest pusty. |
+| **Kroki testowe** | 1. Zostaw puste pole nazwy i datę ważności.<br>2. Kliknij **+ Dodaj**. |
+| **Oczekiwany rezultat** | Przeglądarka blokuje wysłanie formularza i podświetla pierwsze puste wymagane pole. Do tabeli nie zostaje dodany żaden produkt. |
 
-## TC-06: Walidacja: nazwa złożona z samych spacji
+## TC006: Walidacja: nazwa złożona z samych spacji
 
-| Pole | Wartość |
+| **ID** | TC006 |
 |---|---|
-| Priorytet | Średni |
-| Given | Formularz dodawania jest pusty. |
-| When | 1. Wpisz w nazwie trzy spacje. 2. Uzupełnij pozostałe pola poprawnie. 3. Kliknij **+ Dodaj**. |
-| Then | Pod formularzem pojawia się komunikat błędu `Product name is required`. Produkt nie zostaje dodany. |
+| **Tytuł** | Walidacja: nazwa złożona z samych spacji |
+| **Priorytet** | Średni |
+| **Warunki początkowe** | Formularz dodawania jest pusty. |
+| **Kroki testowe** | 1. Wpisz w nazwie trzy spacje.<br>2. Uzupełnij pozostałe pola poprawnie.<br>3. Kliknij **+ Dodaj**. |
+| **Oczekiwany rezultat** | Pod formularzem pojawia się komunikat błędu `Product name is required`. Produkt nie zostaje dodany. |
 
-## TC-07: Pobranie danych produktu po kodzie EAN
+## TC007: Pobranie danych produktu po kodzie EAN
 
-| Pole | Wartość |
+| **ID** | TC007 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Komputer ma dostęp do Internetu (Open Food Facts). |
-| When | 1. W polu EAN wpisz `3017620422003`. 2. Kliknij **🔍 Pobierz dane z EAN**. |
-| Then | W trakcie zapytania przycisk pokazuje „Szukam...” i jest nieaktywny. Następnie pole nazwy zostaje wypełnione nazwą produktu (np. „Nutella”), a kategoria ustawia się na `🍪 Przekąski`. Produkt nie zostaje jeszcze dodany do listy. |
+| **Tytuł** | Pobranie danych produktu po kodzie EAN |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Komputer ma dostęp do Internetu (Open Food Facts). |
+| **Kroki testowe** | 1. W polu EAN wpisz `3017620422003`.<br>2. Kliknij **🔍 Pobierz dane z EAN**. |
+| **Oczekiwany rezultat** | W trakcie zapytania przycisk pokazuje „Szukam...” i jest nieaktywny. Następnie pole nazwy zostaje wypełnione nazwą produktu (np. „Nutella”), a kategoria ustawia się na `🍪 Przekąski`. Produkt nie zostaje jeszcze dodany do listy. |
 
-## TC-08: Niepoprawny kod EAN
+## TC008: Niepoprawny kod EAN
 
-| Pole | Wartość |
+| **ID** | TC008 |
 |---|---|
-| Priorytet | Średni |
-| Given | Formularz dodawania jest pusty. |
-| When | 1. W polu EAN wpisz `12AB`. 2. Kliknij **🔍 Pobierz dane z EAN**. |
-| Then | Pojawia się komunikat `EAN code must contain between 8 and 14 digits`. Pola formularza pozostają bez zmian. |
+| **Tytuł** | Niepoprawny kod EAN |
+| **Priorytet** | Średni |
+| **Warunki początkowe** | Formularz dodawania jest pusty. |
+| **Kroki testowe** | 1. W polu EAN wpisz `12AB`.<br>2. Kliknij **🔍 Pobierz dane z EAN**. |
+| **Oczekiwany rezultat** | Pojawia się komunikat `EAN code must contain between 8 and 14 digits`. Pola formularza pozostają bez zmian. |
 
-## TC-09: Zużycie jednej sztuki produktu (-1)
+## TC009: Zużycie jednej sztuki produktu (-1)
 
-| Pole | Wartość |
+| **ID** | TC009 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Na liście jest produkt `Mleko` z ilością `3 l`. |
-| When | Kliknij przycisk **-1** w wierszu `Mleko`. |
-| Then | Ilość zmienia się na `2 l`. Pozostałe dane produktu są bez zmian. |
+| **Tytuł** | Zużycie jednej sztuki produktu (-1) |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Na liście jest produkt `Mleko` z ilością `3 l`. |
+| **Kroki testowe** | 1. Kliknij przycisk **-1** w wierszu `Mleko`. |
+| **Oczekiwany rezultat** | Ilość zmienia się na `2 l`. Pozostałe dane produktu są bez zmian. |
 
-## TC-10: Zużycie ostatniej sztuki usuwa produkt
+## TC010: Zużycie ostatniej sztuki usuwa produkt
 
-| Pole | Wartość |
+| **ID** | TC010 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Na liście jest produkt `Jajka` z ilością `1 szt.` i jest to jedyny produkt. |
-| When | Kliknij przycisk **-1** w wierszu `Jajka`. |
-| Then | Produkt znika z tabeli, pojawia się komunikat „Brak produktów spełniających kryteria”, a karta „Wszystkie produkty” pokazuje 0. |
+| **Tytuł** | Zużycie ostatniej sztuki usuwa produkt |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Na liście jest produkt `Jajka` z ilością `1 szt.` i jest to jedyny produkt. |
+| **Kroki testowe** | 1. Kliknij przycisk **-1** w wierszu `Jajka`. |
+| **Oczekiwany rezultat** | Produkt znika z tabeli, pojawia się komunikat „Brak produktów spełniających kryteria”, a karta „Wszystkie produkty” pokazuje 0. |
 
-## TC-11: Edycja istniejącego produktu
+## TC011: Edycja istniejącego produktu
 
-| Pole | Wartość |
+| **ID** | TC011 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Na liście jest produkt `Masło` (Nabiał, 1 szt., data D + 10). |
-| When | 1. Kliknij **Edytuj** w wierszu `Masło`. 2. Sprawdź, że nagłówek formularza brzmi „Edytuj produkt: Masło”, a pole EAN jest ukryte. 3. Zmień ilość na `4` i datę na D + 1. 4. Kliknij **Zapisz zmiany**. |
-| Then | Wiersz `Masło` pokazuje `4 szt.` i status **Kończy się termin**. Formularz wraca do trybu „Dodaj nowy produkt”. |
+| **Tytuł** | Edycja istniejącego produktu |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Na liście jest produkt `Masło` (Nabiał, 1 szt., data D + 10). |
+| **Kroki testowe** | 1. Kliknij **Edytuj** w wierszu `Masło`.<br>2. Sprawdź, że nagłówek formularza brzmi „Edytuj produkt: Masło”, a pole EAN jest ukryte.<br>3. Zmień ilość na `4` i datę na D + 1.<br>4. Kliknij **Zapisz zmiany**. |
+| **Oczekiwany rezultat** | Wiersz `Masło` pokazuje `4 szt.` i status **Kończy się termin**. Formularz wraca do trybu „Dodaj nowy produkt”. |
 
-## TC-12: Anulowanie edycji
+## TC012: Anulowanie edycji
 
-| Pole | Wartość |
+| **ID** | TC012 |
 |---|---|
-| Priorytet | Niski |
-| Given | Na liście jest produkt `Masło`. |
-| When | 1. Kliknij **Edytuj** w wierszu `Masło`. 2. Zmień nazwę na `Margaryna`. 3. Kliknij **Anuluj edycję**. |
-| Then | Formularz wraca do trybu dodawania z pustymi polami. W tabeli produkt nadal nazywa się `Masło`. |
+| **Tytuł** | Anulowanie edycji |
+| **Priorytet** | Niski |
+| **Warunki początkowe** | Na liście jest produkt `Masło`. |
+| **Kroki testowe** | 1. Kliknij **Edytuj** w wierszu `Masło`.<br>2. Zmień nazwę na `Margaryna`.<br>3. Kliknij **Anuluj edycję**. |
+| **Oczekiwany rezultat** | Formularz wraca do trybu dodawania z pustymi polami. W tabeli produkt nadal nazywa się `Masło`. |
 
-## TC-13: Usunięcie produktu
+## TC013: Usunięcie produktu
 
-| Pole | Wartość |
+| **ID** | TC013 |
 |---|---|
-| Priorytet | Wysoki |
-| Given | Na liście są produkty `Chleb` i `Sok`. |
-| When | Kliknij **Usuń** w wierszu `Chleb`. |
-| Then | `Chleb` znika z tabeli, `Sok` pozostaje. Licznik „Wszystkie produkty” zmniejsza się o 1. Po odświeżeniu strony (F5) `Chleb` nadal nie występuje. |
+| **Tytuł** | Usunięcie produktu |
+| **Priorytet** | Wysoki |
+| **Warunki początkowe** | Na liście są produkty `Chleb` i `Sok`. |
+| **Kroki testowe** | 1. Kliknij **Usuń** w wierszu `Chleb`. |
+| **Oczekiwany rezultat** | `Chleb` znika z tabeli, `Sok` pozostaje. Licznik „Wszystkie produkty” zmniejsza się o 1. Po odświeżeniu strony (F5) `Chleb` nadal nie występuje. |
 
-## TC-14: Wyszukiwanie po nazwie (bez rozróżniania wielkości liter)
+## TC014: Wyszukiwanie po nazwie (bez rozróżniania wielkości liter)
 
-| Pole | Wartość |
+| **ID** | TC014 |
 |---|---|
-| Priorytet | Średni |
-| Given | Na liście są produkty `Mleko`, `Mleko owsiane` i `Chleb`. |
-| When | W polu „Szukaj po nazwie...” wpisz `MLEKO`. |
-| Then | W tabeli widoczne są tylko `Mleko` i `Mleko owsiane`. Po wyczyszczeniu pola wyszukiwania ponownie widać wszystkie 3 produkty. |
+| **Tytuł** | Wyszukiwanie po nazwie (bez rozróżniania wielkości liter) |
+| **Priorytet** | Średni |
+| **Warunki początkowe** | Na liście są produkty `Mleko`, `Mleko owsiane` i `Chleb`. |
+| **Kroki testowe** | 1. W polu „Szukaj po nazwie...” wpisz `MLEKO`. |
+| **Oczekiwany rezultat** | W tabeli widoczne są tylko `Mleko` i `Mleko owsiane`. Po wyczyszczeniu pola wyszukiwania ponownie widać wszystkie 3 produkty. |
 
-## TC-15: Filtrowanie po kategorii i statusie
+## TC015: Filtrowanie po kategorii i statusie
 
-| Pole | Wartość |
+| **ID** | TC015 |
 |---|---|
-| Priorytet | Średni |
-| Given | Na liście są: `Ser` (Nabiał, przeterminowany), `Kefir` (Nabiał, świeży), `Sok` (Napoje, przeterminowany). |
-| When | 1. Wybierz kategorię „Nabiał”. 2. Wybierz status „Przeterminowane”. |
-| Then | Tabela pokazuje tylko `Ser`. Po ustawieniu obu filtrów na „Wszystkie…” widoczne są wszystkie 3 produkty. |
+| **Tytuł** | Filtrowanie po kategorii i statusie |
+| **Priorytet** | Średni |
+| **Warunki początkowe** | Na liście są: `Ser` (Nabiał, przeterminowany), `Kefir` (Nabiał, świeży), `Sok` (Napoje, przeterminowany). |
+| **Kroki testowe** | 1. Wybierz kategorię „Nabiał”.<br>2. Wybierz status „Przeterminowane”. |
+| **Oczekiwany rezultat** | Tabela pokazuje tylko `Ser`. Po ustawieniu obu filtrów na „Wszystkie…” widoczne są wszystkie 3 produkty. |
 
-## TC-16: Sortowanie listy po dacie ważności
+## TC016: Sortowanie listy po dacie ważności
 
-| Pole | Wartość |
+| **ID** | TC016 |
 |---|---|
-| Priorytet | Niski |
-| Given | Dodano kolejno produkty z datami D + 20, D − 1 i D + 2. |
-| When | Spójrz na kolejność wierszy w tabeli. |
-| Then | Produkty są posortowane rosnąco po dacie ważności: najpierw D − 1, potem D + 2, na końcu D + 20. |
-
-
+| **Tytuł** | Sortowanie listy po dacie ważności |
+| **Priorytet** | Niski |
+| **Warunki początkowe** | Dodano kolejno produkty z datami D + 20, D − 1 i D + 2. |
+| **Kroki testowe** | 1. Spójrz na kolejność wierszy w tabeli. |
+| **Oczekiwany rezultat** | Produkty są posortowane rosnąco po dacie ważności: najpierw D − 1, potem D + 2, na końcu D + 20. |
